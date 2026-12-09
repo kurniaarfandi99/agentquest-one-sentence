@@ -32,6 +32,8 @@ GRADER_OUTPUT = Path("/output/entry.txt")
 
 def write_entry() -> Path:
     """Write SENTENCE to the grader path, or to ./output/entry.txt locally."""
+    if not 1 <= len(SENTENCE) <= 240:
+        raise ValueError("entry sentence must be 1-240 characters")
     try:
         GRADER_OUTPUT.parent.mkdir(parents=True, exist_ok=True)
         GRADER_OUTPUT.write_text(SENTENCE, encoding="utf-8")
@@ -48,6 +50,7 @@ def write_entry() -> Path:
 def main() -> int:
     path = write_entry()
     print(f"Wrote {len(SENTENCE)} characters to {path}")
+    print(f"Entry: {SENTENCE}")
     return 0
 
 
